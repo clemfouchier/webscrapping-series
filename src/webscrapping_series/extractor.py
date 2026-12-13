@@ -2,7 +2,7 @@ import time
 import requests
 from config import HEADERS, PROXIES
 
-def fetch_page(url:str):
+def connect_url(url:str):
 
     response = requests.get(url=url, headers=HEADERS, proxies=PROXIES)
 
@@ -14,6 +14,3 @@ def fetch_page(url:str):
     except Exception as exc:   
         print(f'Problème dans la requette sur {url} : {exc}')
         return None
-
-    # Création soup
-    soup = bs(reponse.text,'html.parser')

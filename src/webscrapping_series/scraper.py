@@ -12,12 +12,14 @@ SORTIE
 - Un fichier "data_allocine.csv" avec les commentaires, les notes, la date etc.
 - Un fichier "info_series.csv" avec les informations sur les séries
 """
+
 # Import des librairies
 import numpy as np, pandas as pd, requests, re, os
 from bs4 import BeautifulSoup as bs
 import time
+from extractor import connect_page
 
-def scraping_reviews_allocine(allocine_id: int, i=1, headers, proxies) -> dict:
+def scraping_reviews_allocine(allocine_id: int, i=1) -> dict:
     """
     Récupération des notes, avis et dates de chaque review dans des listes.
 
@@ -38,17 +40,13 @@ def scraping_reviews_allocine(allocine_id: int, i=1, headers, proxies) -> dict:
 
     while True:
         full_url = f"{relative_url}/?page={i}"
-        response = requests.get(full_url, headers=headers, proxies=proxies)
 
-        try:
-            response.raise_for_status()
-        except Exception as exc:
-            print(f'Problème dans la requette web : {exc}')
+        response = connect_page(full_url)
+
+        if not response:
+            print("Pas de réponse du site")
             break
-
-        # Connexion
-        page = requests.get(url=relative_url, headers=HEADERS, proxies=PROXIES)
-
+        
         # Quand la page n'existe pas, l'url revient au début
         if i > 1 and f"page={i}" not in response.url :
             print("Dernière page atteinte")
@@ -98,17 +96,16 @@ def scraping_info_series_allocine(allocine_code : int) -> dict:
        Return None
     '''
 
+    # Connexion URL
     url = f'https://www.allocine.fr/series/ficheserie_gen_cserie={allocine_code}.html'
-    page = requests.get(url, headers=HEADERS, proxies=PROXIES)
+    response = connect_page(url)
 
-    try:
-      page.raise_for_status()
-    except Exception as exc:
-      print(f'Problème pour le code {allocine_code} : {exc}')
-      return None
+    if not response:
+        print("Pas de réponse du site")
+        return None
 
     # Création soup
-    soup = bs(page.text,'html.parser')
+    soup = bs(response.text,'html.parser')
 
     # Récupération titre
     title_tag = soup.select_one("div.titlebar-title.titlebar-title-xl")
