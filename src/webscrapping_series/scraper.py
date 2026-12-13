@@ -18,6 +18,7 @@ import numpy as np, pandas as pd, requests, re, os
 from bs4 import BeautifulSoup as bs
 import time
 from extractor import connect_page
+from cleaning import clean_notes_allocine, clean_avis_allocine, clean_dates_allocine
 
 def scraping_reviews_allocine(allocine_id: int, i=1) -> dict:
     """
@@ -32,13 +33,12 @@ def scraping_reviews_allocine(allocine_id: int, i=1) -> dict:
 
     # Initialisation variables
     allocine_id_list = []
-    card_id = 0     # pour la création du review_id.
-    review_id_list = []
     notesAllocine = []
     avisAllocine = []
     dateAllocine = []   
 
     while True:
+        
         full_url = f"{relative_url}/?page={i}"
 
         response = connect_page(full_url)
@@ -60,11 +60,8 @@ def scraping_reviews_allocine(allocine_id: int, i=1) -> dict:
             print("Plus de critiques. Limite atteinte.")
             break
 
-        # Numéro unique pour chaque review qui commence par le allocine_id
-        for c in cartes :
-            card_id += 1
-            review_id_list.append(allocine_id.astype(str) + card_id.astype(str))
-            # Un numéro allocine_id par ligne
+        # Enregistrer le 'allocine_id' pour chaque review
+        for carte in cartes :
             allocine_id_list.append(allocine_id)
 
         # Récupération des informations
@@ -84,10 +81,9 @@ def scraping_reviews_allocine(allocine_id: int, i=1) -> dict:
 
     return {
         "allocine_id" : allocine_id_list,
-        "review_id" : review_id_list,
-        "notes" : notesAllocine,
-        "avis" : avisAllocine,
-        "date" : dateAllocine
+        "notes" : clean_notes_allocine(notesAllocine),
+        "avis" : clean_avis_allocine(avisAllocine),
+        "date" : clean_avis_allocine(dateAllocine)
     }
 
 def scraping_info_series_allocine(allocine_code : int) -> dict:
