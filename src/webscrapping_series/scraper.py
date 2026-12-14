@@ -17,8 +17,8 @@ SORTIE
 import numpy as np, pandas as pd, requests, re, os
 from bs4 import BeautifulSoup as bs
 import time
-from extractor import connect_page
-from cleaning import clean_notes_allocine, clean_avis_allocine, clean_dates_allocine
+from webscrapping_series.extractor import connect_url
+from webscrapping_series.transform import clean_notes_allocine, clean_avis_allocine, clean_dates_allocine
 
 def scraping_reviews_allocine(allocine_id: int, i=1) -> dict:
     """
@@ -41,7 +41,7 @@ def scraping_reviews_allocine(allocine_id: int, i=1) -> dict:
         
         full_url = f"{relative_url}/?page={i}"
 
-        response = connect_page(full_url)
+        response = connect_url(full_url)
 
         if not response:
             print("Pas de réponse du site")
@@ -94,7 +94,7 @@ def scraping_info_series_allocine(allocine_code : int) -> dict:
 
     # Connexion URL
     url = f'https://www.allocine.fr/series/ficheserie_gen_cserie={allocine_code}.html'
-    response = connect_page(url)
+    response = connect_url(url)
 
     if not response:
         print("Pas de réponse du site")
