@@ -1,6 +1,6 @@
 import time
 import requests
-from config import HEADERS, PROXIES
+from webscrapping_series.config import HEADERS, PROXIES
 
 def connect_url(url:str):
 
