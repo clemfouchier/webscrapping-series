@@ -52,7 +52,7 @@ def scraping_reviews_allocine(allocine_id: int, i=1) -> dict:
             print("Dernière page atteinte")
             break
 
-        soup = bs(response.text, "html.parser")
+        soup = bs(response, "html.parser")
 
         cartes = soup.select("div.review-card")
 
@@ -86,14 +86,14 @@ def scraping_reviews_allocine(allocine_id: int, i=1) -> dict:
         "date" : clean_avis_allocine(dateAllocine)
     }
 
-def scraping_info_series_allocine(allocine_code : int) -> dict:
+def scraping_info_series_allocine(allocine_id : int) -> dict:
     '''Renvoie les informations de la série sur Allocine sous forme de dict.
        Utiliser le code allociné dans l'URL de la série.
        Return None
     '''
 
     # Connexion URL
-    url = f'https://www.allocine.fr/series/ficheserie_gen_cserie={allocine_code}.html'
+    url = f'https://www.allocine.fr/series/ficheserie_gen_cserie={allocine_id}.html'
     response = connect_url(url)
 
     if not response:
@@ -101,7 +101,7 @@ def scraping_info_series_allocine(allocine_code : int) -> dict:
         return None
 
     # Création soup
-    soup = bs(response.text,'html.parser')
+    soup = bs(response,'html.parser')
 
     # Récupération titre
     title_tag = soup.select_one("div.titlebar-title.titlebar-title-xl")

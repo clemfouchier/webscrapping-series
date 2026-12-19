@@ -3,7 +3,7 @@ import re
 
 def clean_notes_allocine(notes:list) -> list: 
     notes = [note.replace(",", ".") for note in notes]
-    notes = notes.astype(int)
+    notes = [note.astype(int) for note in notes]
     return notes
 
 def clean_avis_allocine(avis:list) -> list:
