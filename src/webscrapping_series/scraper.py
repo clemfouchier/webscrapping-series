@@ -29,7 +29,7 @@ def scraping_reviews_allocine(allocine_id: int, i=1) -> dict:
     headers : 
     """
     
-    relative_url = 'https://www.allocine.fr/series/ficheserie-{allocine_id}/critiques/'
+    relative_url = f'https://www.allocine.fr/series/ficheserie-{allocine_id}/critiques/'
 
     # Initialisation variables
     allocine_id_list = []
@@ -39,7 +39,7 @@ def scraping_reviews_allocine(allocine_id: int, i=1) -> dict:
 
     while True:
         
-        full_url = f"{relative_url}/?page={i}"
+        full_url = f"{relative_url}?page={i}"
 
         response = connect_url(full_url)
 
@@ -115,7 +115,7 @@ def scraping_info_series_allocine(allocine_id : int) -> dict:
        return "|".join(el.getText(strip=True) for el in soup.select(selector))
    
     return {
-       'allocine_id' : allocine_code,
+       'allocine_id' : allocine_id,
        'title' : title_tag.getText(strip=True) if title_tag else None,
        'genres' : extract_text("div.meta-body-info span.dark-grey-link"),
        'directors' : extract_text("div.meta-body-direction a.dark-grey-link"),
